@@ -20,7 +20,7 @@ import co.danydev.nectar.ui.theme.NectarTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // enableEdgeToEdge()
         setContent {
             NectarTheme {
                 // Crear el controlador de navegación

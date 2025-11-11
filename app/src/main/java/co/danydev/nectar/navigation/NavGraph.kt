@@ -2,11 +2,17 @@ package co.danydev.nectar.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
+import co.danydev.nectar.data.models.Product
 import co.danydev.nectar.features.auth.LoginScreen
 import co.danydev.nectar.features.auth.SignUpScreen
+import co.danydev.nectar.features.explore.ExploreScreen
+import co.danydev.nectar.features.home.HomeScreen
 import co.danydev.nectar.features.onboarding.OnboardingScreen
+import co.danydev.nectar.features.product.ProductDetailScreen
 import co.danydev.nectar.features.splash.SplashScreen
 
 /**
@@ -18,8 +24,14 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val LOGIN = "login"
     const val SIGN_UP = "signup"
-    // Aquí agregarás más rutas cuando tengas el Home, etc.
     const val HOME = "home"
+    const val PRODUCT_DETAIL = "product_detail/{productId}"
+    const val EXPLORE = "explore"
+    const val CART = "cart"
+    const val FAVOURITE = "favourite"
+    const val ACCOUNT = "account"
+    
+    fun productDetail(productId: Int) = "product_detail/$productId"
 }
 
 /**
@@ -70,11 +82,10 @@ fun NectarNavGraph(
                     navController.navigate(Routes.SIGN_UP)
                 },
                 onLoginSuccess = {
-                    // Aquí navegarías al Home cuando lo crees
-                    // Por ahora solo mostramos un mensaje
-                    // navController.navigate(Routes.HOME) {
-                    //     popUpTo(Routes.LOGIN) { inclusive = true }
-                    // }
+                    // Navega al Home
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.LOGIN) { inclusive = true }
+                    }
                 }
             )
         }
@@ -87,14 +98,99 @@ fun NectarNavGraph(
                     navController.popBackStack()
                 },
                 onSignUpSuccess = {
-                    // Aquí navegarías al Home después de registrarse
-                    // Por ahora volvemos a Login
-                    navController.popBackStack()
+                    // Navega al Home después de registrarse
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.SIGN_UP) { inclusive = true }
+                    }
                 }
             )
         }
 
-        // Aquí agregarás más pantallas (Home, Product Detail, Cart, etc.)
+        // Home Screen
+        composable(Routes.HOME) {
+            HomeScreen(
+                onNavigateToExplore = {
+                    navController.navigate(Routes.EXPLORE)
+                },
+                onNavigateToCart = {
+                    navController.navigate(Routes.CART)
+                },
+                onNavigateToFavourite = {
+                    navController.navigate(Routes.FAVOURITE)
+                },
+                onNavigateToAccount = {
+                    navController.navigate(Routes.ACCOUNT)
+                },
+                onNavigateToProduct = { product ->
+                    navController.currentBackStackEntry?.savedStateHandle?.set("product", product)
+                    navController.navigate(Routes.productDetail(product.id))
+                }
+            )
+        }
+
+        // Product Detail Screen
+        composable(
+            route = Routes.PRODUCT_DETAIL,
+            arguments = listOf(
+                navArgument("productId") { type = NavType.IntType }
+            )
+        ) { backStackEntry ->
+            // Recuperamos el producto del savedStateHandle
+            val product = navController.previousBackStackEntry
+                ?.savedStateHandle
+                ?.get<Product>("product")
+            
+            if (product != null) {
+                ProductDetailScreen(
+                    product = product,
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    },
+                    onAddToBasket = { quantity ->
+                        // TODO: Agregar al carrito
+                        navController.popBackStack()
+                    }
+                )
+            }
+        }
+
+        // Explore Screen
+        composable(Routes.EXPLORE) {
+            ExploreScreen(
+                onNavigateToHome = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+                onNavigateToCart = {
+                    navController.navigate(Routes.CART)
+                },
+                onNavigateToFavourite = {
+                    navController.navigate(Routes.FAVOURITE)
+                },
+                onNavigateToAccount = {
+                    navController.navigate(Routes.ACCOUNT)
+                },
+                onCategoryClick = { categoryId ->
+                    // TODO: Navegar a la pantalla de productos de la categoría
+                }
+            )
+        }
+
+        // Cart Screen
+        composable(Routes.CART) {
+            // PlaceholderScreen("Cart")
+        }
+
+        // Favourite Screen
+        composable(Routes.FAVOURITE) {
+            // PlaceholderScreen("Favourite")
+        }
+
+        // Account Screen
+        composable(Routes.ACCOUNT) {
+            // PlaceholderScreen("Account")
+        }
     }
 }
 
