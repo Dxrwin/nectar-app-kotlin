@@ -6,10 +6,13 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import co.danydev.nectar.data.models.Product
+import co.danydev.nectar.features.product.data.models.Product
+import co.danydev.nectar.features.account.AccountScreen
 import co.danydev.nectar.features.auth.LoginScreen
 import co.danydev.nectar.features.auth.SignUpScreen
+import co.danydev.nectar.features.cart.CartScreen
 import co.danydev.nectar.features.explore.ExploreScreen
+import co.danydev.nectar.features.favourite.FavouriteScreen
 import co.danydev.nectar.features.home.HomeScreen
 import co.danydev.nectar.features.onboarding.OnboardingScreen
 import co.danydev.nectar.features.product.ProductDetailScreen
@@ -179,17 +182,62 @@ fun NectarNavGraph(
 
         // Cart Screen
         composable(Routes.CART) {
-            // PlaceholderScreen("Cart")
+            CartScreen(
+                onNavigateToHome = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+                onNavigateToExplore = {
+                    navController.navigate(Routes.EXPLORE)
+                },
+                onNavigateToFavourite = {
+                    navController.navigate(Routes.FAVOURITE)
+                },
+                onNavigateToAccount = {
+                    navController.navigate(Routes.ACCOUNT)
+                }
+            )
         }
 
         // Favourite Screen
         composable(Routes.FAVOURITE) {
-            // PlaceholderScreen("Favourite")
+            FavouriteScreen(
+                onNavigateToHome = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+                onNavigateToExplore = {
+                    navController.navigate(Routes.EXPLORE)
+                },
+                onNavigateToCart = {
+                    navController.navigate(Routes.CART)
+                },
+                onNavigateToAccount = {
+                    navController.navigate(Routes.ACCOUNT)
+                }
+            )
         }
 
         // Account Screen
         composable(Routes.ACCOUNT) {
-            // PlaceholderScreen("Account")
+            AccountScreen(
+                onNavigateToHome = {
+                    navController.navigate(Routes.HOME) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+                onNavigateToExplore = {
+                    navController.navigate(Routes.EXPLORE)
+                },
+                onNavigateToCart = {
+                    navController.navigate(Routes.CART)
+                },
+                onNavigateToFavourite = {
+                    navController.navigate(Routes.FAVOURITE)
+                }
+            )
         }
     }
 }

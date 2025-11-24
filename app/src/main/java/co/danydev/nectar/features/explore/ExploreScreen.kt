@@ -25,18 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.danydev.nectar.R
+import co.danydev.nectar.features.explore.data.models.ExploreCategory
 import co.danydev.nectar.ui.components.BottomNavBar
 import co.danydev.nectar.ui.components.CategoryCardLarge
 import co.danydev.nectar.ui.components.SearchBar
 import co.danydev.nectar.ui.theme.TextPrimary
-
-data class ExploreCategory(
-    val id: Int,
-    val name: String,
-    val imageRes: Int,
-    val backgroundColor: Color,
-    val borderColor: Color
-)
 
 /**
  * Pantalla de Explore (Find Products)

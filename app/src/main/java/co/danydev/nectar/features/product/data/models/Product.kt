@@ -1,11 +1,10 @@
-package co.danydev.nectar.data.models
+package co.danydev.nectar.features.product.data.models
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
 
 /**
  * Modelo de datos para un Producto
- * Representa un producto en la app de Nectar
  */
 @Parcelize
 data class Product(

@@ -1,10 +1,9 @@
-package co.danydev.nectar.data.models
+package co.danydev.nectar.features.product.data.models
 
 import androidx.compose.ui.graphics.Color
 
 /**
- * Modelo de datos para una Categoría
- * Representa una categoría de productos
+ * Modelo de datos para una Categoría de productos
  */
 data class Category(
     val id: Int,

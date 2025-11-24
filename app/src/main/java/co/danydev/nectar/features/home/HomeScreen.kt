@@ -32,8 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import co.danydev.nectar.R
-import co.danydev.nectar.data.models.Category
-import co.danydev.nectar.data.models.Product
+import co.danydev.nectar.features.product.data.models.Category
+import co.danydev.nectar.features.product.data.models.Product
 import co.danydev.nectar.ui.components.BannerCarousel
 import co.danydev.nectar.ui.components.BannerData
 import co.danydev.nectar.ui.components.BottomNavBar

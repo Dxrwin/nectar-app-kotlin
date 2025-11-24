@@ -45,7 +45,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import co.danydev.nectar.data.models.Product
+import co.danydev.nectar.features.product.data.models.Product
 import co.danydev.nectar.ui.components.ExpandableSection
 import co.danydev.nectar.ui.components.NectarButton
 import co.danydev.nectar.ui.components.QuantitySelector
