@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "nectar"
-include(":app")
+// IMPORTANTE: No agregues 'include(":app")'
